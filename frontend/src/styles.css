@@ -1,0 +1,7 @@
+/* Light mode only. No dark mode anywhere on this site. */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #fdf8ec; color: #1f2937; line-height: 1.6; }
+a { color: #1d4ed8; }
+button { font: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; }

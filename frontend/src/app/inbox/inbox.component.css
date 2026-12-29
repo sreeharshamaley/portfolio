@@ -1,0 +1,12 @@
+.inbox { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; background: #fffbeb; min-height: 70vh; }
+.filters { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; margin: 1rem 0; }
+.filters label { display: grid; gap: 0.25rem; font-weight: 600; }
+.filters select, .lock input { padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
+.enquiry { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem 1.25rem; margin: 1rem 0; }
+.badge { background: #fef08a; border-radius: 12px; padding: 0.1rem 0.6rem; font-size: 0.8rem; font-weight: 700; margin-left: 0.4rem; }
+.badge.email-sent { background: #bbf7d0; } .badge.email-failed { background: #fecaca; } .badge.email-pending { background: #fde68a; }
+.meta { color: #6b7280; font-size: 0.9rem; }
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+.actions .danger { color: #b91c1c; }
+.error { color: #b91c1c; font-weight: 700; }
+.counts { font-weight: 600; }

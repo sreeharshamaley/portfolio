@@ -1,0 +1,58 @@
+<section class="inbox">
+  <h1>Inbox</h1>
+  <p>Your enquiries, newest first. Only you can see this page.</p>
+
+  <div *ngIf="!unlocked" class="lock">
+    <label>Admin key
+      <input type="password" [(ngModel)]="adminKey" (keyup.enter)="unlock()" placeholder="Enter your admin key">
+    </label>
+    <button type="button" (click)="unlock()">Open inbox</button>
+  </div>
+
+  <div *ngIf="unlocked">
+    <div class="filters">
+      <label>Type
+        <select [(ngModel)]="typeFilter" (change)="load()">
+          <option value="">All types</option>
+          <option>Job</option><option>Project</option><option>General</option>
+        </select>
+      </label>
+      <label>Status
+        <select [(ngModel)]="statusFilter" (change)="load()">
+          <option value="">All statuses</option>
+          <option>New</option><option>Read</option><option>Archived</option>
+        </select>
+      </label>
+      <button type="button" (click)="typeFilter=''; statusFilter=''; load()">Clear filters</button>
+      <button type="button" (click)="lock()">Lock inbox</button>
+    </div>
+
+    <p class="counts">
+      Total: {{ enquiries.length }} |
+      New: {{ countFor('', 'New') }} | Read: {{ countFor('', 'Read') }} | Archived: {{ countFor('', 'Archived') }}
+    </p>
+
+    <p *ngIf="loading">Loading...</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
+    <p *ngIf="!loading && !error && enquiries.length === 0">No enquiries match these filters.</p>
+
+    <article class="enquiry" *ngFor="let e of enquiries">
+      <header>
+        <strong>{{ e.name }}</strong> - {{ e.email }}
+        <span class="badge">{{ e.type }}</span>
+        <span class="badge">{{ e.status }}</span>
+        <span class="badge email-{{ e.emailNotificationStatus | lowercase }}">Email: {{ e.emailNotificationStatus }}</span>
+      </header>
+      <p class="meta">{{ e.createdAt | date:'medium' }} <span *ngIf="e.company">| {{ e.company }}</span> <span *ngIf="e.role">| {{ e.role }}</span></p>
+      <p *ngIf="e.subject"><strong>{{ e.subject }}</strong></p>
+      <p>{{ e.message }}</p>
+      <div class="actions">
+        <a [href]="'mailto:' + e.email + '?subject=Re: ' + (e.subject || 'Your enquiry')">Reply by email</a>
+        <button type="button" (click)="setStatus(e, 'Read')">Mark read</button>
+        <button type="button" (click)="setStatus(e, 'Archived')">Archive</button>
+        <button type="button" (click)="setStatus(e, 'New')">Mark new</button>
+        <button type="button" class="danger" (click)="delete(e)">Delete</button>
+      </div>
+    </article>
+  </div>
+</section>
