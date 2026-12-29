@@ -1,34 +1,88 @@
+<nav class="topbar" aria-label="Primary navigation">
+  <div class="topbar-inner">
+    <a class="brand" href="#">SHM.</a>
+    <div class="nav-links">
+      <a href="#case-studies">Work</a>
+      <a href="#how-i-work">How I work</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+    </div>
+    <a class="nav-cta" href="#contact">Contact now</a>
+  </div>
+</nav>
+
 <header class="hero">
-  <div class="kanban-bg" aria-hidden="true">
-    <div class="kanban-col"><span>To Do</span><i class="note n1"></i><i class="note n2"></i></div>
-    <div class="kanban-col"><span>In Progress</span><i class="note n3"></i><i class="note n4"></i></div>
-    <div class="kanban-col"><span>In Review</span><i class="note n5"></i></div>
-    <div class="kanban-col"><span>Done</span><i class="note n6"></i><i class="note n7"></i></div>
+  <div class="kanban-grid" aria-hidden="true">
+    <div class="kanban-col"><span>TO DO</span></div>
+    <div class="kanban-col"><span>IN PROGRESS</span></div>
+    <div class="kanban-col"><span>IN REVIEW</span></div>
+    <div class="kanban-col"><span>DONE ✓</span></div>
   </div>
-  <div class="hero-content">
-    <h1>Sree Harsha Male</h1>
-    <p class="role">Business Analyst, Hyderabad</p>
-    <p class="target">Looking for Business Analyst, Project Coordinator and Project Manager roles.</p>
-    <p class="intro">Business Analyst with 1 year 7 months of experience across healthcare, manufacturing and quality management software, specialising in requirements analysis, business process modelling, functional specifications, user stories, acceptance criteria, SQL-based data validation, API analysis and Agile delivery.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="#contact">Contact Now</a>
-      <a class="btn" href="#case-studies">See My Work</a>
-      <a class="btn" href="https://www.linkedin.com/in/sreeharshamale" target="_blank" rel="noopener">LinkedIn</a>
+
+  <div class="hero-inner">
+    <div class="hero-main">
+      <div class="hero-copy">
+        <p class="eyebrow">BUSINESS ANALYST · HYDERABAD, INDIA</p>
+        <h1>Sree Harsha<br>Male</h1>
+        <p class="intro">Business Analyst with 1 year 7 months of experience across healthcare, manufacturing and quality management software, specialising in requirements analysis, business process modelling, functional specifications, user stories, acceptance criteria, SQL-based data validation, API analysis and Agile delivery.</p>
+
+        <div class="role-pills">
+          <span class="pill">Business Analyst</span>
+          <span class="pill">Project Coordinator</span>
+          <span class="pill">Project Manager</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Send an enquiry</a>
+          <a class="btn" href="https://www.linkedin.com/in/sreeharshamale" target="_blank" rel="noopener">LinkedIn profile ↗</a>
+          <a class="btn" href="mailto:msreeharsha4@gmail.com">Email me · msreeharsha4&#64;gmail.com</a>
+        </div>
+      </div>
+
+      <div class="sticky-notes" aria-hidden="true">
+        <div class="sticky sticky-yellow">
+          <span class="tape"></span>
+          <p>requirements<br>first, code<br>second!</p>
+        </div>
+        <div class="sticky sticky-pink">
+          <span class="tape"></span>
+          <p>validate with<br>SQL ✓</p>
+        </div>
+      </div>
     </div>
-    <div class="email-row">
-      <input id="email-address" readonly [value]="email" aria-label="Email address">
-      <button type="button" (click)="copyEmail()">Copy email</button>
-      <span *ngIf="copyState" class="copy-state">{{ copyState }}</span>
+
+    <div class="stats-card" aria-label="Experience highlights">
+      <div class="stat">
+        <strong>1.7 years</strong>
+        <span>Business Analyst</span>
+      </div>
+      <div class="stat">
+        <strong>3 domains</strong>
+        <span>Healthcare · manufacturing · quality</span>
+      </div>
+      <div class="stat">
+        <strong>SQL + APIs</strong>
+        <span>Data &amp; integration validation</span>
+      </div>
+      <div class="stat">
+        <strong>Agile delivery</strong>
+        <span>Sprints, backlog, UAT</span>
+      </div>
     </div>
-  </div>
-  <div class="domino-row" aria-label="Project management dominoes">
-    <div class="domino" *ngFor="let tile of dominoes; let i = index" [style.animation-delay]="(i * 0.45) + 's'">
-      <span>{{ tile }}</span>
+
+    <div class="domino-stage" aria-label="Project management dominoes">
+      <div class="domino-row">
+        <div class="domino d-{{ i }}" *ngFor="let tile of dominoes; let i = index" [style.animation-delay]="(i * 0.22) + 's'">
+          <span>{{ tile }}</span>
+        </div>
+      </div>
+      <div class="domino-ground" aria-hidden="true"></div>
+      <p class="domino-caption">one good requirement knocks the whole delivery into place</p>
     </div>
   </div>
 </header>
 
-<section class="section how">
+<section class="section how" id="how-i-work">
   <h2>How I Work</h2>
   <ol class="steps">
     <li><strong>Understand</strong><span>Elicit requirements from stakeholders and map the as-is process.</span></li>
@@ -49,7 +103,7 @@
   </article>
 </section>
 
-<section class="section skills">
+<section class="section skills" id="skills">
   <h2>Skills</h2>
   <div class="tabs" role="tablist">
     <button type="button" *ngFor="let tab of ['Business Analysis', 'Data & SQL', 'API & Integration', 'Agile & Tools']"
@@ -60,7 +114,7 @@
   </ul>
 </section>
 
-<section class="section experience">
+<section class="section experience" id="experience">
   <h2>Experience and Education</h2>
   <h3>Business Analyst, Option Matrix Infotech, Hyderabad</h3>
   <p>May 2025 to Present. Translated stakeholder requirements into functional specifications, user stories, business rules and acceptance criteria for healthcare, manufacturing and quality management products. Used SQL and data analysis to validate business rules, investigate discrepancies and support defect resolution. Analysed REST APIs and backend workflows, and facilitated Agile requirement clarification and sprint planning sessions.</p>
